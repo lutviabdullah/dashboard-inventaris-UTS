@@ -1,0 +1,5 @@
+backend-fastapi/venv/ 
+backend-fastapi/__pycache__/
+*.__pycache__
+frontend-vue/node_modules/
+frontend-vue/dist/
