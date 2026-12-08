@@ -2,156 +2,156 @@
     {
         "id": 1,
         "nama": "Paracetamol 500 Strip",
-        "Kategori": "Obat Bebas",
-        "Jumlah_Stok": 100, 
-        "Lokasi_Gudang": "Rak A1 - Etalase Depan"
+        "kategori": "Obat Bebas",
+        "jumlah_stok": 100, 
+        "lokasi_gudang": "Rak A1 - Etalase Depan"
     },
     {
         "id": 2, 
         "nama" : "Ibuprofen 400mg Strip",
-        "Kategori": "Obat Bebas",
-        "Jumlah_Stok": 50, 
-        "Lokasi_Gudang":"Rak A1 - Etalase Depan"
+        "kategori": "Obat Bebas",
+        "jumlah_stok": 50, 
+        "lokasi_gudang":"Rak A1 - Etalase Depan"
     },
     {
         "id": 3, 
         "nama": "Antasida Doen Tablet Kunyah",
-        "Kategori": "Obat Bebas",
-        "Jumlah_Stok": 10, 
-        "Lokasi_Gudang":"Rak A2 - Pencernaan"
+        "kategori": "Obat Bebas",
+        "jumlah_stok": 10, 
+        "lokasi_gudang":"Rak A2 - Pencernaan"
     },
     {
         "id": 4,
         "nama": "Oralit Sachet 200ml",
-        "Kategori": "Obat Bebas",
-        "Jumlah_Stok": 0, 
-        "Lokasi_Gudang":"Rak A2 - Pencernaan"
+        "kategori": "Obat Bebas",
+        "jumlah_stok": 0, 
+        "lokasi_gudang":"Rak A2 - Pencernaan"
 
     },
     {
         "id": 5, 
         "nama": "Amoxicillin 500mg Kaplet",
-        "Kategori":"Obat Resep", 
-        "Jumlah_Stok": 60,
-        "Lokasi_Gudang": "Lemari B1 - Antibiotik"
+        "kategori":"Obat Resep", 
+        "jumlah_stok": 60,
+        "lokasi_gudang": "Lemari B1 - Antibiotik"
     },
     {
         "id": 6, 
         "nama": "Cefadroxil 500mg Kapsul", 
-        "Kategori":"Obat Resep", 
-        "Jumlah_Stok": 10, 
-        "Lokasi_Gudang":"Lemari B1 - Antibiotik"
+        "kategori":"Obat Resep", 
+        "jumlah_stok": 10, 
+        "lokasi_gudang":"Lemari B1 - Antibiotik"
     }, 
     {
         "id": 7, 
         "nama": "Amlodipine 5mg Tablet", 
-        "Kategori":"Obat Resep",
-        "Jumlah_Stok": 70, 
-        "Lokasi_Gudang": "Lemari B2 - Kardiovaskular"
+        "kategori":"Obat Resep",
+        "jumlah_stok": 70, 
+        "lokasi_gudang": "Lemari B2 - Kardiovaskular"
     }, 
     {
         "id":8, 
         "nama": "Metformin 500mg Tablet",
-        "Kategori":"Obat Resep", 
-        "Jumlah_Stok": 10, 
-        "Lokasi_Gudang": "Lemari B2 - Metabolik"
+        "kategori":"Obat Resep", 
+        "jumlah_stok": 10, 
+        "lokasi_gudang": "Lemari B2 - Metabolik"
     }, 
     {
         "id": 9, 
         "nama": "Salbutamol Inhaler 100mcg", 
-        "Kategori" : "Obat Resep", 
-        "Jumlah_Stok": 0, 
-        "Lokasi_Gudang": "Lemari B3 - Pernapasan"
+        "kategori" : "Obat Resep", 
+        "jumlah_stok": 0, 
+        "lokasi_gudang": "Lemari B3 - Pernapasan"
     }, 
     {
         "id": 10, 
         "nama" : "Vitamin C 500mg Botol", 
-        "Kategori" : "Vitamin & Suplemen", 
-        "Jumlah_Stok": 80, 
-        "Lokasi_Gudang": "Rak C1 - Suplemen"
+        "kategori" : "Vitamin & Suplemen", 
+        "jumlah_stok": 80, 
+        "lokasi_gudang": "Rak C1 - Suplemen"
     }, 
     {
         "id": 11, 
         "nama" : "Vitamin D3 1000 IU Softgel", 
-        "Kategori" : "Vitamin & Suplemen", 
-        "Jumlah_Stok" : 23, 
-        "Lokasi_Gudang": "Rak C1 - Suplemen"
+        "kategori" : "Vitamin & Suplemen", 
+        "jumlah_stok" : 23, 
+        "lokasi_gudang": "Rak C1 - Suplemen"
     }, 
     {
         "id": 12, 
         "nama" : "Zinc 20mg Tablet", 
-        "Kategori": "Vitamin & Suplemen", 
-        "Jumlah_Stok" : 10, 
-        "Lokasi_Gudang" : "Rak C2 - Imunitas"
+        "kategori": "Vitamin & Suplemen", 
+        "jumlah_stok" : 10, 
+        "lokasi_gudang" : "Rak C2 - Imunitas"
     }, 
     {
         "id": 13,
         "nama" : "Tablet Tambah Darah (fe)", 
-        "Kategori": "Vitamin & Suplemen", 
-        "Jumlah_Stok": 50, 
-        "Lokasi_Gudang":"Rak C2 - Imunitas"
+        "kategori": "Vitamin & Suplemen", 
+        "jumlah_stok": 50, 
+        "lokasi_gudang":"Rak C2 - Imunitas"
     }, 
     {
         "id": 14, 
         "nama": "Termometer Digital Inframerah", 
-        "Kategori": "Alat Kesehatan", 
-        "Jumlah_Stok": 15, 
-        "Lokasi_Gudang": "Rak D1 - Diagnostik"
+        "kategori": "Alat Kesehatan", 
+        "jumlah_stok": 15, 
+        "lokasi_gudang": "Rak D1 - Diagnostik"
     }, 
     {
         "id": 15, 
         "nama" : "Tensimeter Digital Lengan", 
-        "Kategori": "Alat Kesehatan", 
-        "Jumlah_Stok": 1, 
-        "Lokasi_Gudang":"Rak D1 - Diagnostik"
+        "kategori": "Alat Kesehatan", 
+        "jumlah_stok": 1, 
+        "lokasi_gudang":"Rak D1 - Diagnostik"
     }, 
     {
         "id": 16, 
         "nama": "Pulse Oximeter Jari", 
-        "Kategori" : "Alat Kesehatan", 
-        "Jumlah_Stok" : 0, 
-        "Lokasi_Gudang" :"Rak D1 - Diagnostik"
+        "kategori" : "Alat Kesehatan", 
+        "jumlah_stok" : 0, 
+        "lokasi_gudang" :"Rak D1 - Diagnostik"
     }, 
     {
         "id": 17, 
         "nama" : "Strip Tes Gula Darah (Box 25)", 
-        "Kategori": "Alat Kesehatan", 
-        "Jumlah_Stok" : 20, 
-        "Lokasi_Gudang" : "Rak D2 - Lab Cepat"
+        "kategori": "Alat Kesehatan", 
+        "jumlah_stok" : 20, 
+        "lokasi_gudang" : "Rak D2 - Lab Cepat"
     }, 
     {
         "id": 18, 
         "nama" : "Masker Medis 3-Ply (Box-50)", 
-        "Kategori": "Bahan Habis Pakai", 
-        "Jumlah_Stok": 100, 
-        "Lokasi_Gudang" : "Gudang E1 - Steril"
+        "kategori": "Bahan Habis Pakai", 
+        "jumlah_stok": 100, 
+        "lokasi_gudang" : "Gudang E1 - Steril"
     }, 
     {
         "id": 19, 
         "nama" : "Sarung Tangan Nitril M (Box 100)", 
-        "Kategori" : "Bahan Habis Pakai", 
-        "Jumlah_Stok" : 25, 
-        "Lokasi_Gudang" : "Gudang E1 - Steril"
+        "kategori" : "Bahan Habis Pakai", 
+        "jumlah_stok" : 25, 
+        "lokasi_gudang" : "Gudang E1 - Steril"
     }, 
     {
         "id": 20, 
         "nama": "Alkohol Swab 70% (Box 100)", 
-        "Kategori" : "Bahan Habis Pakai", 
-        "Jumlah_Stok" : 4, 
-        "Lokasi_Gudang" : "Gudang E2 - Antiseptik"
+        "kategori" : "Bahan Habis Pakai", 
+        "jumlah_stok" : 4, 
+        "lokasi_gudang" : "Gudang E2 - Antiseptik"
     }, 
     {
         "id" : 21, 
         "nama" : "kasa Steril 16x16cm (Pack)", 
-        "Kategori" :"Bahan Habis Pakai", 
-        "Jumlah_Stok" : 40, 
-        "Lokasi_Gudang" : "Gudang E2 - Perawatan Luka"
+        "kategori" :"Bahan Habis Pakai", 
+        "jumlah_stok" : 40, 
+        "lokasi_gudang" : "Gudang E2 - Perawatan Luka"
     }, 
     {
         "id" : 22, 
         "nama" : "Plester Luka Tahan Air (Box)", 
-        "Kategori" : "Bahan Habis Pakai", 
-        "Jumlah_Stok" : 0, 
-        "Lokasi_Gudang" :"Gudang E2 - Perawatan Luka"
+        "kategori" : "Bahan Habis Pakai", 
+        "jumlah_stok" : 0, 
+        "lokasi_gudang" :"Gudang E2 - Perawatan Luka"
     }
 ]
