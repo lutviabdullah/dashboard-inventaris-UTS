@@ -1,24 +1,63 @@
-# Dashboard Inventaris — UTS Pengembangan Aplikasi Web
+<div align="center">
 
-Backend REST API untuk sistem manajemen pengguna, saldo, dan pesanan inventaris yang dibangun menggunakan **FastAPI**, **SQLAlchemy**, **Alembic**, dan **PostgreSQL (NeonDB)**.
+  <!-- Animated Typing Header (Palet Hijau-Oranye Klinik & Apotek) -->
+  <a href="https://github.com/lutviabdullah/dashboard-inventaris-UTS">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3000&pause=1000&color=16A34A&center=true&vCenter=true&width=720&lines=Dashboard+Inventaris+Klinik+%26+Apotek;Full-Stack+Web+App+%E2%80%A2+FastAPI+%2B+Vue+3;UTS+Pengembangan+Aplikasi+Web+(Kode+014)" alt="Typing SVG" />
+  </a>
 
-## Fitur Utama
+  <p>
+    Aplikasi web full-stack untuk memantau dan mengelola stok obat serta alat kesehatan klinik & apotek secara <em>real-time</em>.
+  </p>
 
-- **Manajemen Pengguna (`/users`)**: Tambah pengguna baru, daftar pengguna, pencarian berdasarkan nama/username (`?q=`), dan detail pengguna beserta saldo.
-- **Transaksi Pesanan Atomik (`/orders`)**: Pembuatan pesanan dengan pengecekan saldo otomatis (`flush` & `rollback` saat saldo tidak mencukupi) serta proteksi *foreign key* di tingkat database.
-- **Autentikasi & Validasi Data**: Validasi skema request/response dengan Pydantic dan dukungan autentikasi pengguna.
-- **Migrasi Skema & Seed Data**: Pengelolaan perubahan tabel menggunakan Alembic serta dukungan data awal (`seed.json`).
+  <!-- Badges -->
+  <p>
+    <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+    <img src="https://img.shields.io/badge/Vue.js_3-35495E?style=for-the-badge&logo=vuedotjs&logoColor=4FC08D" alt="Vue 3" />
+    <img src="https://img.shields.io/badge/Python-3.13-15803D?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+    <img src="https://img.shields.io/badge/Pydantic-v2-EA580C?style=for-the-badge&logo=pydantic&logoColor=white" alt="Pydantic" />
+    <img src="https://img.shields.io/badge/Studi_Kasus-014-F59E0B?style=for-the-badge" alt="Studi Kasus 014" />
+  </p>
 
-## Struktur Proyek
+  <!-- Quick Navigation -->
+  <p>
+    <a href="#-identitas-mahasiswa">Identitas</a> •
+    <a href="#-arsitektur-sistem">Arsitektur</a> •
+    <a href="#-fitur-utama">Fitur Utama</a> •
+    <a href="#-dokumentasi-api-interaktif">API Explorer</a> •
+    <a href="#-cara-menjalankan">Quick Start</a>
+  </p>
 
-```text
-dashboard-inventaris-UTS/
-├── alembic/             # Skrip migrasi database Alembic
-├── alembic.ini          # Konfigurasi Alembic
-├── database.py          # Koneksi engine & session SQLAlchemy ke NeonDB
-├── main.py              # Aplikasi utama FastAPI & definisi endpoint
-├── main_memory.py       # Versi prototipe awal berbasis in-memory
-├── models.py            # Model ORM SQLAlchemy (User & Order)
-├── schemas.py           # Skema validasi Pydantic
-├── seed.json            # Data awal (seed) aplikasi
-└── requirements.txt     # Daftar dependensi Python
+</div>
+
+---
+
+## 📋 Identitas Mahasiswa
+
+| Atribut | Detail |
+| :--- | :--- |
+| **Nama** | **Lutvi Abdullah** |
+| **NIM** | `25120400014` |
+| **Mata Kuliah** | Ujian Tengah Semester — Pengembangan Aplikasi Web (WAD) |
+| **Studi Kasus** | **Inventaris Klinik & Apotek (`014`)** |
+
+---
+
+## 🏗️ Arsitektur Sistem
+
+```mermaid
+flowchart LR
+    subgraph Frontend ["🖥️ Frontend (Vue 3 • :5173)"]
+        UI["App.vue<br/>Summary Tiles & CSS Chart"]
+        ROW["BarangRow.vue<br/>Kontrol Stok (+ / - / Hapus)"]
+        UI <--> ROW
+    end
+
+    subgraph Backend ["⚙️ Backend (FastAPI • :8000)"]
+        API["REST Endpoints<br/>/barang & /barang/{id}"]
+        VAL["Pydantic Schemas<br/>BarangIn • BarangUpdate • BarangOut"]
+        MEM[("In-Memory Store<br/>22 Item Awal")]
+        API <--> VAL <--> MEM
+    end
+
+    SEED[("📄 data_seed.json")] -.->|Load saat startup| MEM
+    Frontend <-->|"HTTP / JSON (CORS)"| Backend
