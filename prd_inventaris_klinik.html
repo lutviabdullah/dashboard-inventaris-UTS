@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRD — Dashboard Inventaris Klinik &amp; Apotek ✨</title>
+  <style>
+    /* Pastel design tokens (prefixed --p-* so they never collide with host vars) */
+    .prd-root {
+      --p-cream: #FFF8F0;
+      --p-white: #FFFFFF;
+      --p-pink: #FFD6E0;
+      --p-pink-deep: #E88AA3;
+      --p-pink-soft: #FFF1F5;
+      --p-mint: #C8F2DC;
+      --p-mint-deep: #62BA8F;
+      --p-mint-soft: #EEFBF4;
+      --p-lavender: #E3D7FF;
+      --p-lavender-deep: #9A82D9;
+      --p-lavender-soft: #F5F0FF;
+      --p-peach: #FFE0C2;
+      --p-peach-deep: #E89D5F;
+      --p-peach-soft: #FFF4E8;
+      --p-sky: #CDEBFF;
+      --p-sky-deep: #6EB4E0;
+      --p-sky-soft: #F0F9FF;
+      --p-butter: #FFF3B0;
+      --p-butter-deep: #D9B44A;
+      --p-butter-soft: #FFFBE6;
+      --p-ink: #4A4458;
+      --p-ink-muted: #6A617B;
+      --p-ink-chip: #3D354C;
+      --p-shadow: 0 8px 24px rgba(130, 105, 165, 0.10), 0 2px 6px rgba(130, 105, 165, 0.06);
+      --p-shadow-sm: 0 4px 12px rgba(130, 105, 165, 0.08);
+      --p-radius: 22px;
+      --p-radius-sm: 14px;
+      --p-font: ui-rounded, "Nunito", "Quicksand", "Fredoka", "Hiragino Maru Gothic ProN", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --p-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFF8F0;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 214, 224, 0.45) 0%, transparent 32%),
+        radial-gradient(circle at 88% 6%, rgba(227, 215, 255, 0.45) 0%, transparent 34%),
+        radial-gradient(circle at 85% 92%, rgba(200, 242, 220, 0.45) 0%, transparent 34%),
+        radial-gradient(circle at 10% 85%, rgba(255, 224, 194, 0.40) 0%, transparent 32%);
+      color: #4A4458;
+      font-family: ui-rounded, "Nunito", "Quicksand", "Fredoka", "Hiragino Maru Gothic ProN", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    a {
+      color: #6B4FA8;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+
+    a:hover {
+      color: #4A327D;
+      text-decoration-style: solid;
+    }
+
+    code {
+      font-family: var(--p-mono);
+      font-size: 0.87em;
+      background: rgba(227, 215, 255, 0.45);
+      color: #3D354C;
+      padding: 2px 6px;
+      border-radius: 7px;
+      border: 1px solid rgba(154, 130, 217, 0.28);
+      word-break: break-word;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #FFD6E0 0%, #E3D7FF 52%, #C8F2DC 100%);
+      border-radius: 26px;
+      padding: 28px 24px 24px;
+      box-shadow: var(--p-shadow);
+      border: 2.5px dashed rgba(255, 255, 255, 0.9);
+      margin-bottom: 18px;
+    }
+
+    .hero-sparkle {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.72;
+      font-size: 20px;
+      user-select: none;
+    }
+
+    .sp-1 { top: 14px; right: 20px; font-size: 22px; }
+    .sp-2 { bottom: 14px; right: 22%; font-size: 16px; }
+    .sp-3 { top: 18px; left: 48%; font-size: 14px; }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .mascot-bubble {
+      flex: 0 0 auto;
+      width: 108px;
+      height: 108px;
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 30px;
+      border: 2.5px dashed #E88AA3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--p-shadow-sm);
+    }
+
+    .mascot-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: #6B4FA8;
+      margin-top: 2px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-copy {
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      color: #4A4458;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(154, 130, 217, 0.35);
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.55rem, 3.6vw, 2.3rem);
+      line-height: 1.18;
+      color: #3D354C;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      margin: 0;
+      color: #4A4458;
+      font-size: 0.98rem;
+      max-width: 65ch;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 16px;
+      padding: 10px 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 8px rgba(130, 105, 165, 0.06);
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--p-ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-val {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--p-ink-chip);
+      word-break: break-word;
+    }
+
+    /* Sticky / inline TOC */
+    .toc-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(255, 252, 248, 0.93);
+      backdrop-filter: blur(8px);
+      border: 2px dashed #D8C7F5;
+      border-radius: 999px;
+      padding: 8px 14px;
+      margin-bottom: 22px;
+      box-shadow: var(--p-shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .toc-title {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 800;
+      color: #6B4FA8;
+      padding-right: 6px;
+      border-right: 1.5px dashed #D8C7F5;
+      margin-right: 2px;
+    }
+
+    .toc-link {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--p-ink);
+      background: var(--p-lavender-soft);
+      border: 1px solid rgba(154, 130, 217, 0.25);
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--p-pink);
+      color: #3D354C;
+      transform: translateY(-1px);
+    }
+
+    /* Section cards */
+    .section-card {
+      border-radius: var(--p-radius);
+      padding: 22px 22px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--p-shadow);
+      border: 2px dashed transparent;
+      scroll-margin-top: 68px;
+    }
+
+    .tint-pink {
+      background: var(--p-pink-soft);
+      border-color: #F4B3C4;
+    }
+    .tint-mint {
+      background: var(--p-mint-soft);
+      border-color: #96DEC0;
+    }
+    .tint-lavender {
+      background: var(--p-lavender-soft);
+      border-color: #C7B2F5;
+    }
+    .tint-peach {
+      background: var(--p-peach-soft);
+      border-color: #F5C294;
+    }
+    .tint-sky {
+      background: var(--p-sky-soft);
+      border-color: #9ED1F2;
+    }
+    .tint-butter {
+      background: var(--p-butter-soft);
+      border-color: #EBD478;
+    }
+    .tint-cream {
+      background: #FFFFFF;
+      border-color: #E4D4F2;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.32rem;
+      color: var(--p-ink-chip);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--p-ink);
+      border: 1.5px solid rgba(74, 68, 88, 0.14);
+    }
+
+    .lead {
+      margin: 0 0 12px;
+      color: var(--p-ink);
+    }
+
+    /* Two-col helper */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .sub-card {
+      background: var(--p-white);
+      border-radius: var(--p-radius-sm);
+      padding: 15px 16px;
+      border: 1.5px solid rgba(74, 68, 88, 0.08);
+      box-shadow: var(--p-shadow-sm);
+      min-width: 0;
+    }
+
+    .sub-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--p-ink-chip);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sub-card p {
+      margin: 0 0 8px;
+      font-size: 0.93rem;
+    }
+
+    .sub-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .cute-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .cute-list li {
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+    }
+
+    .cute-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Chips / badges */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1.5px solid transparent;
+    }
+
+    .chip-aman {
+      background: var(--p-mint);
+      color: #21593F;
+      border-color: #8CD9B4;
+    }
+
+    .chip-menipis {
+      background: var(--p-butter);
+      color: #6B4B06;
+      border-color: #E7CA63;
+    }
+
+    .chip-habis {
+      background: var(--p-pink);
+      color: #7D2641;
+      border-color: #F0A3B8;
+    }
+
+    .chip-must {
+      background: var(--p-lavender);
+      color: #3E2A6E;
+      border-color: #C2AEF2;
+    }
+
+    .chip-bonus {
+      background: var(--p-peach);
+      color: #743E13;
+      border-color: #F0BA89;
+    }
+
+    .chip-sky {
+      background: var(--p-sky);
+      color: #1F4E6E;
+      border-color: #8EC9ED;
+    }
+
+    .chip-method {
+      font-family: var(--p-mono);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+
+    .m-get { background: var(--p-mint); color: #1F573C; }
+    .m-post { background: var(--p-sky); color: #1C4A6B; }
+    .m-patch { background: var(--p-butter); color: #6B4B06; }
+    .m-delete { background: var(--p-pink); color: #7D2641; }
+
+    /* Personas */
+    .persona-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 10px;
+      border: 2px dashed rgba(255, 255, 255, 0.9);
+      box-shadow: 0 3px 8px rgba(74, 68, 88, 0.08);
+    }
+
+    .av-mint { background: var(--p-mint); }
+    .av-peach { background: var(--p-peach); }
+    .av-lav { background: var(--p-lavender); }
+
+    .persona-role {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--p-ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    /* Stories */
+    .story-card {
+      background: var(--p-white);
+      border-radius: var(--p-radius-sm);
+      padding: 14px 16px;
+      border-left: 6px solid #C7B2F5;
+      box-shadow: var(--p-shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .story-card:nth-child(2n) { border-left-color: #96DEC0; }
+    .story-card:nth-child(3n) { border-left-color: #F4B3C4; }
+    .story-card:nth-child(4n) { border-left-color: #F5C294; }
+    .story-card:last-child { margin-bottom: 0; }
+
+    .story-quote {
+      margin: 0 0 8px;
+      font-weight: 700;
+      color: var(--p-ink-chip);
+      font-size: 0.95rem;
+    }
+
+    .ac-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--p-ink);
+    }
+
+    .ac-list li {
+      margin-bottom: 3px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1.5px solid rgba(74, 68, 88, 0.1);
+      background: var(--p-white);
+      box-shadow: var(--p-shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 0.9rem;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 11px 13px;
+      background: linear-gradient(90deg, #FFF0F5 0%, #F5F0FF 55%, #EEFBF4 100%);
+      color: var(--p-ink-chip);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      border-bottom: 2px dashed #D8C7F5;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px 13px;
+      border-bottom: 1px solid #F1EAF7;
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #FCF9FF;
+    }
+
+    /* KPI / Seed mini tiles */
+    .kpi-tile {
+      background: var(--p-white);
+      border-radius: 18px;
+      padding: 14px 14px;
+      border: 2px solid transparent;
+      box-shadow: var(--p-shadow-sm);
+      text-align: center;
+    }
+
+    .kpi-tile.k-lav { border-color: #DCD0FF; background: #FBF9FF; }
+    .kpi-tile.k-pink { border-color: #FFC9D7; background: #FFF7FA; }
+    .kpi-tile.k-mint { border-color: #B4EBD0; background: #F4FDF8; }
+    .kpi-tile.k-sky { border-color: #B9E1FF; background: #F4FBFF; }
+
+    .kpi-num {
+      font-size: 1.75rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--p-ink-chip);
+    }
+
+    .kpi-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--p-ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Seed bar chart */
+    .bar-chart {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .bar-row-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 14px;
+      background: #F1EAF7;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(74, 68, 88, 0.06);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .bf-1 { background: linear-gradient(90deg, #9ADFC0, #C8F2DC); }
+    .bf-2 { background: linear-gradient(90deg, #C7B2F5, #E3D7FF); }
+    .bf-3 { background: linear-gradient(90deg, #F7B7C8, #FFD6E0); }
+    .bf-4 { background: linear-gradient(90deg, #F6C596, #FFE0C2); }
+    .bf-5 { background: linear-gradient(90deg, #9BD2F4, #CDEBFF); }
+
+    /* Schema box */
+    .schema-pre {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #FCF9FF;
+      border: 1.5px dashed #C7B2F5;
+      font-family: var(--p-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      overflow-x: auto;
+      color: #3D354C;
+    }
+
+    /* Pastel HTML/CSS Architecture Diagram */
+    .arch-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 4px;
+    }
+
+    .arch-box {
+      flex: 1 1 200px;
+      max-width: 260px;
+      border-radius: 20px;
+      padding: 14px 14px;
+      border: 2.5px dashed;
+      box-shadow: var(--p-shadow-sm);
+      background: var(--p-white);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .arch-fe { border-color: #96DEC0; background: #F2FCF7; }
+    .arch-be { border-color: #C7B2F5; background: #F8F4FF; }
+    .arch-db { border-color: #F5C294; background: #FFF7EE; }
+
+    .arch-title {
+      font-weight: 900;
+      font-size: 0.98rem;
+      color: var(--p-ink-chip);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .arch-port {
+      font-family: var(--p-mono);
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--p-white);
+      border: 1px solid rgba(74, 68, 88, 0.14);
+    }
+
+    .arch-sub {
+      font-size: 12.5px;
+      color: var(--p-ink);
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 10px;
+      padding: 6px 9px;
+      border: 1px solid rgba(74, 68, 88, 0.08);
+    }
+
+    .arch-arrow {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #6B4FA8;
+      padding: 4px 2px;
+    }
+
+    .arrow-glyph {
+      font-size: 22px;
+      line-height: 1;
+      margin: 2px 0;
+    }
+
+    /* Wishlist gap cards */
+    .wish-card {
+      background: var(--p-white);
+      border-radius: 18px;
+      padding: 14px 15px;
+      border: 2px dashed #E8DDF2;
+      box-shadow: var(--p-shadow-sm);
+    }
+
+    .wish-card.w-high { border-color: #F4B3C4; background: #FFFAFC; }
+    .wish-card.w-med { border-color: #EBD478; background: #FFFDF2; }
+    .wish-card.w-next { border-color: #9ED1F2; background: #F7FCFF; }
+
+    .wish-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .wish-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--p-ink-chip);
+    }
+
+    .wish-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--p-ink);
+    }
+
+    /* Timeline milestones */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .ms-card {
+      position: relative;
+      background: var(--p-white);
+      border-radius: 18px;
+      padding: 14px 14px;
+      border-top: 6px solid #96DEC0;
+      box-shadow: var(--p-shadow-sm);
+    }
+
+    .ms-card.ms-2 { border-top-color: #F5C294; }
+    .ms-card.ms-3 { border-top-color: #C7B2F5; }
+    .ms-card.ms-4 { border-top-color: #F4B3C4; }
+
+    .ms-step {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--p-ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .ms-title {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--p-ink-chip);
+      margin: 0 0 6px;
+    }
+
+    .ms-card p {
+      margin: 0;
+      font-size: 0.86rem;
+    }
+
+    .pill-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 7px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px dashed #E7CA63;
+      font-size: 0.86rem;
+      color: var(--p-ink);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--p-ink-muted);
+      margin-top: 24px;
+      padding: 14px;
+      border-top: 2px dashed #E4D4F2;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: 1fr; }
+      .hero { padding: 22px 16px 18px; }
+      .section-card { padding: 16px 15px; }
+      .toc-bar { border-radius: 18px; }
+      .arch-flow { flex-direction: column; align-items: center; }
+      .arch-box { width: 100%; max-width: 100%; }
+      .arch-arrow { flex-direction: row; gap: 6px; min-width: 0; }
+      .arrow-glyph { transform: rotate(90deg); }
+    }
+
+    /* Print */
+    @media print {
+      body {
+        background: #FFFFFF;
+        font-size: 11.5pt;
+      }
+      .page-wrap {
+        max-width: none;
+        padding: 0;
+      }
+      .toc-bar, .hero-sparkle {
+        display: none;
+      }
+      .hero, .section-card, .sub-card, .wish-card, .ms-card, .story-card, .table-wrap {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .section-card {
+        margin-bottom: 14px;
+        border-style: solid;
+      }
+      a {
+        color: #3D354C;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body class="prd-root">
+  <div class="page-wrap">
+
+    <!-- 1. HERO / HEADER -->
+    <header class="hero" id="top">
+      <span class="hero-sparkle sp-1" aria-hidden="true">✨</span>
+      <span class="hero-sparkle sp-2" aria-hidden="true">🌸</span>
+      <span class="hero-sparkle sp-3" aria-hidden="true">☁️</span>
+
+      <div class="hero-top">
+        <div class="mascot-bubble" aria-label="Pilly, the smiling clinic pill mascot">
+          <svg width="68" height="58" viewBox="0 0 80 68" role="img" aria-label="Smiling pastel pill mascot named Pilly">
+            <!-- Soft halo -->
+            <ellipse cx="40" cy="60" rx="22" ry="5" fill="rgba(154,130,217,0.18)" />
+            <!-- Tilted capsule pill body -->
+            <g transform="translate(40 31) rotate(-14)">
+              <!-- Left half (pink) -->
+              <rect x="-27" y="-15" width="54" height="30" rx="15" fill="#FFFFFF" stroke="#4A4458" stroke-width="2.5" />
+              <clipPath id="leftHalf">
+                <rect x="-27" y="-15" width="27" height="30" rx="15" />
+              </clipPath>
+              <rect x="-27" y="-15" width="54" height="30" rx="15" fill="#FFD6E0" clip-path="url(#leftHalf)" />
+              <clipPath id="rightHalf">
+                <rect x="0" y="-15" width="27" height="30" rx="15" />
+              </clipPath>
+              <rect x="-27" y="-15" width="54" height="30" rx="15" fill="#C8F2DC" clip-path="url(#rightHalf)" />
+              <line x1="0" y1="-14.5" x2="0" y2="14.5" stroke="#4A4458" stroke-width="2" />
+              <rect x="-27" y="-15" width="54" height="30" rx="15" fill="none" stroke="#4A4458" stroke-width="2.5" />
+              <!-- Glossy highlight -->
+              <path d="M-17 -9 Q-8 -11 -4 -9" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.9" />
+              <!-- Cute face -->
+              <circle cx="-9" cy="-1" r="2.7" fill="#4A4458" />
+              <circle cx="9" cy="-1" r="2.7" fill="#4A4458" />
+              <circle cx="-8.1" cy="-2" r="0.9" fill="#FFFFFF" />
+              <circle cx="9.9" cy="-2" r="0.9" fill="#FFFFFF" />
+              <!-- Rosy cheeks -->
+              <ellipse cx="-14" cy="4" rx="3.8" ry="2.2" fill="#F29CB4" opacity="0.85" />
+              <ellipse cx="14" cy="4" rx="3.8" ry="2.2" fill="#F29CB4" opacity="0.85" />
+              <!-- Happy smile -->
+              <path d="M-3.5 4.2 Q0 7.6 3.5 4.2" stroke="#4A4458" stroke-width="2.1" stroke-linecap="round" fill="none" />
+            </g>
+            <!-- Tiny sparkle -->
+            <path d="M68 10 L69.8 14.2 L74 16 L69.8 17.8 L68 22 L66.2 17.8 L62 16 L66.2 14.2 Z" fill="#FFF3B0" stroke="#D9B44A" stroke-width="1" />
+          </svg>
+          <span class="mascot-name">Pilly 💊</span>
+        </div>
+
+        <div class="hero-copy">
+          <div class="eyebrow">🧸 Product Requirements Document · v1.0.0</div>
+          <h1>Dashboard Inventaris Klinik &amp; Apotek</h1>
+          <p class="hero-sub">
+            A cozy, crystal-clear spec for our full-stack clinic &amp; pharmacy stock dashboard — built with
+            <strong>FastAPI</strong> + <strong>Vue 3</strong> so staff can spot low medicines in seconds and keep every shelf happy!
+          </p>
+        </div>
+      </div>
+
+      <div class="meta-strip">
+        <div class="meta-pill">
+          <span class="meta-label">👩‍💻 Owner / Author</span>
+          <span class="meta-val">Lutvi Abdullah</span>
+        </div>
+        <div class="meta-pill">
+          <span class="meta-label">🪪 NIM</span>
+          <span class="meta-val"><code>25120400014</code></span>
+        </div>
+        <div class="meta-pill">
+          <span class="meta-label">📚 Course &amp; Case</span>
+          <span class="meta-val">UTS WAD · Studi Kasus 014</span>
+        </div>
+        <div class="meta-pill">
+          <span class="meta-label">🏷️ Status &amp; Version</span>
+          <span class="meta-val">MVP / Academic · v1.0.0</span>
+        </div>
+        <div class="meta-pill">
+          <span class="meta-label">🔗 Repository</span>
+          <span class="meta-val">
+            <a href="https://github.com/lutviabdullah/dashboard-inventaris-UTS" target="_blank" rel="noopener noreferrer">
+              dashboard-inventaris-UTS ↗
+            </a>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- STICKY TOC -->
+    <nav class="toc-bar" aria-label="Table of contents">
+      <span class="toc-title">Jump to</span>
+      <a class="toc-link" href="#overview">🌸 Overview</a>
+      <a class="toc-link" href="#goals">🎯 Goals</a>
+      <a class="toc-link" href="#personas">🧸 Personas</a>
+      <a class="toc-link" href="#stories">📖 Stories</a>
+      <a class="toc-link" href="#requirements">📦 Requirements</a>
+      <a class="toc-link" href="#data-model">💊 Data Model</a>
+      <a class="toc-link" href="#api">🔌 API Spec</a>
+      <a class="toc-link" href="#architecture">🏗️ Architecture</a>
+      <a class="toc-link" href="#nfr">🛡️ NFRs</a>
+      <a class="toc-link" href="#gaps">💌 Wishlist</a>
+      <a class="toc-link" href="#metrics">📈 Metrics</a>
+      <a class="toc-link" href="#milestones">🗓️ Milestones</a>
+    </nav>
+
+    <!-- 2. OVERVIEW / PROBLEM -->
+    <section class="section-card tint-pink" id="overview">
+      <div class="section-head">
+        <h2>🌸 Why We’re Building This</h2>
+        <span class="section-tag">Overview &amp; Problem</span>
+      </div>
+      <p class="lead">
+        Clinic and pharmacy staff juggle dozens of medicines, vitamins, consumables, and diagnostic tools every day.
+        When stock counts live only on paper or scattered spreadsheets, it’s way too easy to miss that
+        <em>Oralit Sachet 200ml</em> hit zero or that <em>Cefadroxil 500mg Kapsul</em> is quietly running low!
+      </p>
+      <div class="grid-2">
+        <div class="sub-card">
+          <h3>🩹 The Problem</h3>
+          <p>
+            Staff need one calm, real-time place to check current <strong>Barang</strong> stock, locate which rack or cabinet holds each item
+            (<em>Rak</em>, <em>Lemari</em>, <em>Gudang</em>), and flag items that are <strong>Menipis</strong> (1–10 units) or <strong>Habis</strong> (0 units) before a patient asks for them.
+          </p>
+        </div>
+        <div class="sub-card">
+          <h3>✨ The Solution</h3>
+          <p>
+            A lightweight full-stack web dashboard pairing a reactive <strong>Vue 3</strong> frontend with a clean <strong>FastAPI</strong> REST backend.
+            It serves live KPI summary tiles, search &amp; alphabetical sorting, instant <code>+</code>/<code>−</code> stock nudges, and a pure-CSS category breakdown chart.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GOALS & NON-GOALS -->
+    <section class="section-card tint-mint" id="goals">
+      <div class="section-head">
+        <h2>🎯 Goals &amp; Non-Goals</h2>
+        <span class="section-tag">MVP Scope</span>
+      </div>
+      <div class="grid-2">
+        <div class="sub-card">
+          <h3>✅ MVP Goals</h3>
+          <ul class="cute-list">
+            <li>View the complete clinic/pharmacy <strong>Barang</strong> table with color-coded status badges (<span class="chip chip-aman">Aman</span> <span class="chip chip-menipis">Menipis</span> <span class="chip chip-habis">Habis</span>).</li>
+            <li>Search by <code>nama</code> or <code>kategori</code> and toggle sort order (<code>A → Z</code> / <code>Z → A</code>).</li>
+            <li>Add new <strong>Barang</strong> with clear frontend + Pydantic validation.</li>
+            <li>Quickly adjust stock counts with <code>+</code> / <code>−</code> buttons (bonus) and delete items cleanly.</li>
+            <li>Show 4 live summary KPI tiles and a category stock bar chart (bonus).</li>
+          </ul>
+        </div>
+        <div class="sub-card">
+          <h3>🫧 Non-Goals (Out of Scope for v1.0.0)</h3>
+          <ul class="cute-list">
+            <li><strong>User authentication &amp; roles</strong> — open single-clinic MVP for the UTS demo.</li>
+            <li><strong>Persistent database</strong> — uses an in-memory Python list seeded from <code>data_seed.json</code>.</li>
+            <li><strong>Multi-user concurrency</strong> — no optimistic locking or live WebSocket broadcasts yet.</li>
+            <li><strong>Expiry dates &amp; batch tracking</strong> — planned for a future iteration, not tracked per item today.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PERSONAS -->
+    <section class="section-card tint-peach" id="personas">
+      <div class="section-head">
+        <h2>🧸 Who It’s For</h2>
+        <span class="section-tag">3 Personas</span>
+      </div>
+      <div class="grid-3">
+        <article class="sub-card">
+          <div class="persona-avatar av-mint" aria-hidden="true">👩‍⚕️</div>
+          <div class="persona-role">Primary · Daily Counter</div>
+          <h3>Apoteker (Pharmacist)</h3>
+          <p>
+            Searches medicines fast while helping patients, checks whether an item is
+            <span class="chip chip-aman">Aman</span>, <span class="chip chip-menipis">Menipis</span>, or <span class="chip chip-habis">Habis</span>,
+            and taps <code>−</code> right after dispensing.
+          </p>
+        </article>
+        <article class="sub-card">
+          <div class="persona-avatar av-peach" aria-hidden="true">📦</div>
+          <div class="persona-role">Primary · Backroom Ops</div>
+          <h3>Admin Gudang (Warehouse Admin)</h3>
+          <p>
+            Logs newly arrived supplies via the <em>Tambah Barang Baru</em> form, keeps shelf labels accurate
+            (<code>Rak</code>, <code>Lemari</code>, <code>Gudang</code>), bumps counts with <code>+</code>, and removes retired items.
+          </p>
+        </article>
+        <article class="sub-card">
+          <div class="persona-avatar av-lav" aria-hidden="true">🩺</div>
+          <div class="persona-role">Secondary · Oversight</div>
+          <h3>Kepala Klinik (Clinic Head)</h3>
+          <p>
+            Glances at the 4 summary KPI tiles (especially <em>Stok Menipis + Habis</em>) and the category bar chart
+            to prioritize weekly restocking budgets without reading raw tables.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. USER STORIES -->
+    <section class="section-card tint-lavender" id="stories">
+      <div class="section-head">
+        <h2>📖 User Stories &amp; Acceptance Criteria</h2>
+        <span class="section-tag">5 Core Flows</span>
+      </div>
+
+      <div class="story-card">
+        <p class="story-quote">US-1 · As an Apoteker, I want to see all items and their stock health at a glance so I never promise an out-of-stock medicine.</p>
+        <ul class="ac-list">
+          <li>App loads <code>GET /barang</code> on mount and shows a friendly loading box (<em>"Memuat data inventaris..."</em>).</li>
+          <li>Each row shows a pill badge: <code>0</code> → <span class="chip chip-habis">Habis</span>, <code>1–10</code> → <span class="chip chip-menipis">Menipis</span>, <code>&gt;10</code> → <span class="chip chip-aman">Aman</span>.</li>
+          <li>If the backend is down, an error box appears with a working <strong>Coba Lagi</strong> retry button.</li>
+        </ul>
+      </div>
+
+      <div class="story-card">
+        <p class="story-quote">US-2 · As an Apoteker, I want to filter by name or category and sort A–Z / Z–A so I can locate a medicine during rush hour.</p>
+        <ul class="ac-list">
+          <li>Typing into the search box filters client-side, case-insensitively on <code>nama</code> and <code>kategori</code>.</li>
+          <li>Clicking the sort button flips between <code>A → Z</code> and <code>Z → A</code> using <code>localeCompare("id")</code>.</li>
+          <li>When nothing matches, an empty-state message explains that no items match or data is empty.</li>
+        </ul>
+      </div>
+
+      <div class="story-card">
+        <p class="story-quote">US-3 · As an Admin Gudang, I want to add a new Barang with validation so bad entries don’t pollute inventory.</p>
+        <ul class="ac-list">
+          <li>Form requires <code>nama</code>, <code>kategori</code>, and <code>lokasi_gudang</code> (each min 2 chars) and integer <code>jumlah_stok ≥ 0</code>.</li>
+          <li>Successful <code>POST /barang</code> returns HTTP <code>201</code>, assigns <code>id = max + 1</code>, resets the form, shows <em>"Barang berhasil ditambahkan!"</em>, and refreshes the table.</li>
+          <li>Failed submission shows a clear failure message in <code>pesanForm</code> without crashing the UI.</li>
+        </ul>
+      </div>
+
+      <div class="story-card">
+        <p class="story-quote">US-4 · As an Admin Gudang, I want to tap + / − on any row to tweak stock instantly without opening a separate form. <span class="chip chip-bonus">Bonus</span></p>
+        <ul class="ac-list">
+          <li>Tapping <code>+</code> or <code>−</code> calls <code>PATCH /barang/{id}</code> with <code>{ jumlah_stok }</code> and refreshes the list.</li>
+          <li>The <code>−</code> button is disabled when <code>jumlah_stok ≤ 0</code>, preventing negative values.</li>
+          <li>Missing IDs return HTTP <code>404</code> from FastAPI.</li>
+        </ul>
+      </div>
+
+      <div class="story-card">
+        <p class="story-quote">US-5 · As a Kepala Klinik, I want summary tiles and a category chart so I can read total inventory health in under 5 seconds.</p>
+        <ul class="ac-list">
+          <li>4 computed KPI tiles update reactively: <em>Total Barang</em>, <em>Stok Menipis + Habis</em> (<code>≤ 10</code>), <em>Jumlah Kategori</em>, and <em>Total Unit</em>.</li>
+          <li>Category bar chart renders pure-CSS horizontal bars whose widths equal <code>round(category_total / max_total * 100)%</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. FUNCTIONAL REQUIREMENTS -->
+    <section class="section-card tint-sky" id="requirements">
+      <div class="section-head">
+        <h2>📦 Functional Requirements</h2>
+        <span class="section-tag">FR-01 → FR-09</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Feature</th>
+              <th>Priority</th>
+              <th>Requirement Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>FR-01</code></td>
+              <td>List &amp; Request States</td>
+              <td><span class="chip chip-must">Must</span></td>
+              <td>Fetch all <strong>Barang</strong> via <code>GET /barang</code>. Handle <code>loading</code>, <code>empty</code>, <code>error</code> (with <strong>Coba Lagi</strong> retry button), and <code>success</code> states. Topbar also provides <strong>Muat Ulang</strong>.</td>
+            </tr>
+            <tr>
+              <td><code>FR-02</code></td>
+              <td>Search Filter</td>
+              <td><span class="chip chip-must">Must</span></td>
+              <td>Case-insensitive client-side filtering on <code>nama</code> or <code>kategori</code>. Backend endpoint also supports optional query param <code>?q=</code> for server-side filtering.</td>
+            </tr>
+            <tr>
+              <td><code>FR-03</code></td>
+              <td>Alphabetical Sort</td>
+              <td><span class="chip chip-must">Must</span></td>
+              <td>Toggle sorting of the filtered list by <code>nama</code> between <code>A → Z</code> (<code>asc</code>) and <code>Z → A</code> (<code>desc</code>) using <code>localeCompare("id")</code>.</td>
+            </tr>
+            <tr>
+              <td><code>FR-04</code></td>
+              <td>Add New Barang</td>
+              <td><span class="chip chip-must">Must</span></td>
+              <td>Form validates <code>nama</code> (min 2), <code>kategori</code> (min 2), <code>jumlah_stok</code> (int ≥ 0), and <code>lokasi_gudang</code> (min 2). <code>POST /barang</code> returns <code>201</code> with <code>id = max + 1</code> and displays success/error feedback text.</td>
+            </tr>
+            <tr>
+              <td><code>FR-05</code></td>
+              <td>Inline Stock Stepper</td>
+              <td><span class="chip chip-bonus">Bonus</span></td>
+              <td><code>BarangRow.vue</code> emits <code>ubah-stok</code> on <code>−</code> / <code>+</code> clicks, sending <code>PATCH /barang/{id}</code>. The <code>−</code> button is disabled at <code>0</code>; missing IDs return <code>404</code>.</td>
+            </tr>
+            <tr>
+              <td><code>FR-06</code></td>
+              <td>Delete Barang</td>
+              <td><span class="chip chip-must">Must</span></td>
+              <td><code>BarangRow.vue</code> emits <code>hapus</code>, calling <code>DELETE /barang/{id}</code>. Returns confirmation JSON (<code>PesanRespons</code>) or <code>404</code> if missing, then refreshes the list.</td>
+            </tr>
+            <tr>
+              <td><code>FR-07</code></td>
+              <td>Stock Status Badge</td>
+              <td><span class="chip chip-must">Must</span></td>
+              <td>Computed pill per row: <code>0</code> → <span class="chip chip-habis">Habis</span>, <code>1–10</code> → <span class="chip chip-menipis">Menipis</span>, <code>&gt; 10</code> → <span class="chip chip-aman">Aman</span>.</td>
+            </tr>
+            <tr>
+              <td><code>FR-08</code></td>
+              <td>4 Summary KPI Tiles</td>
+              <td><span class="chip chip-must">Must</span></td>
+              <td>Reactive computed cards showing <em>Total Barang</em>, <em>Stok Menipis + Habis</em> (<code>≤ 10</code>), <em>Jumlah Kategori</em> (unique set), and <em>Total Unit</em> (sum).</td>
+            </tr>
+            <tr>
+              <td><code>FR-09</code></td>
+              <td>Category Bar Chart</td>
+              <td><span class="chip chip-bonus">Bonus</span></td>
+              <td>Pure-CSS horizontal bars aggregating units per <code>kategori</code>, scaled as percentage of the highest category total. Hidden when empty.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. DATA MODEL & SEED DATA -->
+    <section class="section-card tint-butter" id="data-model">
+      <div class="section-head">
+        <h2>💊 Data Model &amp; Seed Snapshot</h2>
+        <span class="section-tag">22 Items · 678 Units</span>
+      </div>
+
+      <div class="grid-4" style="margin-bottom: 14px;">
+        <div class="kpi-tile k-lav">
+          <div class="kpi-num">22</div>
+          <div class="kpi-lbl">Total Barang (Seed)</div>
+        </div>
+        <div class="kpi-tile k-pink">
+          <div class="kpi-num">10</div>
+          <div class="kpi-lbl">4 Habis + 6 Menipis</div>
+        </div>
+        <div class="kpi-tile k-mint">
+          <div class="kpi-num">5</div>
+          <div class="kpi-lbl">Unique Kategori</div>
+        </div>
+        <div class="kpi-tile k-sky">
+          <div class="kpi-num">678</div>
+          <div class="kpi-lbl">Total Unit in Stock</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 14px;">
+        <div class="sub-card">
+          <h3>🧬 Pydantic Schemas</h3>
+          <pre class="schema-pre">BarangIn (POST body)
+  nama          : str  (min_length=2)
+  kategori      : str  (min_length=2)
+  jumlah_stok   : int  (ge=0)
+  lokasi_gudang : str  (min_length=2)
+
+BarangUpdate (PATCH body)
+  jumlah_stok   : int  (ge=0)
+
+BarangOut (Response)
+  id            : int  (auto: max + 1)
+  nama, kategori, jumlah_stok, lokasi_gudang
+
+PesanRespons (DELETE / root)
+  pesan         : str</pre>
+        </div>
+
+        <div class="sub-card">
+          <h3>📊 Seed Stock by Kategori (from <code>data_seed.json</code>)</h3>
+          <div class="bar-chart" aria-label="Bar chart of seed stock units by category">
+            <div>
+              <div class="bar-row-meta">
+                <span>Bahan Habis Pakai (5 items)</span>
+                <span>169 units</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill bf-1" style="width: 100%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-row-meta">
+                <span>Vitamin &amp; Suplemen (4 items)</span>
+                <span>163 units</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill bf-2" style="width: 96%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-row-meta">
+                <span>Obat Bebas (4 items)</span>
+                <span>160 units</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill bf-3" style="width: 95%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-row-meta">
+                <span>Obat Resep (5 items)</span>
+                <span>150 units</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill bf-4" style="width: 89%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-row-meta">
+                <span>Alat Kesehatan (4 items)</span>
+                <span>36 units</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill bf-5" style="width: 21%;"></div></div>
+            </div>
+          </div>
+          <p style="margin-top: 10px; font-size: 0.84rem; color: var(--p-ink-muted);">
+            <strong>Storage zones:</strong> <code>Rak A1–D2</code>, <code>Lemari B1–B3</code>, and <code>Gudang E1–E2</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <h3>🍬 Example Seed Record &amp; Status Distribution</h3>
+        <div class="table-wrap" style="margin-top: 8px; box-shadow: none;">
+          <table>
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>nama</th>
+                <th>kategori</th>
+                <th>jumlah_stok</th>
+                <th>Status</th>
+                <th>lokasi_gudang</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>1</code></td>
+                <td><strong>Paracetamol 500 Strip</strong></td>
+                <td>Obat Bebas</td>
+                <td>100</td>
+                <td><span class="chip chip-aman">Aman</span></td>
+                <td>Rak A1 - Etalase Depan</td>
+              </tr>
+              <tr>
+                <td><code>3</code></td>
+                <td><strong>Antasida Doen Tablet Kunyah</strong></td>
+                <td>Obat Bebas</td>
+                <td>10</td>
+                <td><span class="chip chip-menipis">Menipis</span></td>
+                <td>Rak A2 - Pencernaan</td>
+              </tr>
+              <tr>
+                <td><code>4</code></td>
+                <td><strong>Oralit Sachet 200ml</strong></td>
+                <td>Obat Bebas</td>
+                <td>0</td>
+                <td><span class="chip chip-habis">Habis</span></td>
+                <td>Rak A2 - Pencernaan</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top: 8px; font-size: 0.85rem; color: var(--p-ink-muted);">
+          Across all 22 seed items: <strong>12 Aman</strong> (&gt;10), <strong>6 Menipis</strong> (1–10), and <strong>4 Habis</strong> (0: <em>Oralit Sachet 200ml</em>, <em>Salbutamol Inhaler 100mcg</em>, <em>Pulse Oximeter Jari</em>, <em>Plester Luka Tahan Air (Box)</em>).
+        </p>
+      </div>
+    </section>
+
+    <!-- 8. API SPEC TABLE -->
+    <section class="section-card tint-cream" id="api">
+      <div class="section-head">
+        <h2>🔌 REST API Specification</h2>
+        <span class="section-tag">FastAPI · :8000</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Endpoint</th>
+              <th>Request Body / Query</th>
+              <th>Success Response</th>
+              <th>Error Codes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="chip-method m-get">GET</span></td>
+              <td><code>/</code></td>
+              <td>—</td>
+              <td><code>200</code> · <code>{ "pesan": "Backend FastAPI Dashboard Inventaris berjalan" }</code></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><span class="chip-method m-get">GET</span></td>
+              <td><code>/barang</code></td>
+              <td>Optional <code>?q=&lt;keyword&gt;</code> (matches <code>nama</code> or <code>kategori</code>, case-insensitive)</td>
+              <td><code>200</code> · <code>list[BarangOut]</code></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><span class="chip-method m-post">POST</span></td>
+              <td><code>/barang</code></td>
+              <td><code>BarangIn</code> JSON (<code>nama</code>, <code>kategori</code>, <code>jumlah_stok</code>, <code>lokasi_gudang</code>)</td>
+              <td><code>201</code> · Created <code>BarangOut</code> (<code>id = max + 1</code>)</td>
+              <td><code>422</code> Validation error</td>
+            </tr>
+            <tr>
+              <td><span class="chip-method m-patch">PATCH</span></td>
+              <td><code>/barang/{barang_id}</code></td>
+              <td><code>BarangUpdate</code> JSON (<code>{ "jumlah_stok": int ≥ 0 }</code>)</td>
+              <td><code>200</code> · Updated <code>BarangOut</code></td>
+              <td><code>404</code> Not found · <code>422</code> Validation error</td>
+            </tr>
+            <tr>
+              <td><span class="chip-method m-delete">DELETE</span></td>
+              <td><code>/barang/{barang_id}</code></td>
+              <td>Path param <code>barang_id: int</code></td>
+              <td><code>200</code> · <code>PesanRespons</code> (<code>"Barang dengan ID {id} berhasil dihapus"</code>)</td>
+              <td><code>404</code> Not found · <code>422</code> Invalid ID type</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9. ARCHITECTURE -->
+    <section class="section-card tint-lavender" id="architecture">
+      <div class="section-head">
+        <h2>🏗️ System Architecture</h2>
+        <span class="section-tag">Vue 3 ↔ FastAPI ↔ JSON Seed</span>
+      </div>
+      <div class="arch-flow" role="region" aria-label="System architecture flow diagram">
+        <div class="arch-box arch-fe">
+          <div class="arch-title">
+            <span>💚 Frontend · Vue 3</span>
+            <span class="arch-port">:5173</span>
+          </div>
+          <div class="arch-sub"><strong>Vite</strong> + <code>&lt;script setup&gt;</code></div>
+          <div class="arch-sub"><code>App.vue</code> — KPI tiles, form, search/sort, CSS bar chart</div>
+          <div class="arch-sub"><code>BarangRow.vue</code> — emits <code>hapus</code> &amp; <code>ubah-stok</code></div>
+        </div>
+
+        <div class="arch-arrow" aria-hidden="true">
+          <span>HTTP / JSON</span>
+          <span class="arrow-glyph">⇄</span>
+          <span>CORS:<br />localhost:5173</span>
+        </div>
+
+        <div class="arch-box arch-be">
+          <div class="arch-title">
+            <span>💜 Backend · FastAPI</span>
+            <span class="arch-port">:8000</span>
+          </div>
+          <div class="arch-sub"><strong>REST</strong> — <code>/</code>, <code>/barang</code>, <code>/barang/{id}</code></div>
+          <div class="arch-sub"><strong>Pydantic v2</strong> — <code>BarangIn</code>, <code>BarangUpdate</code>, <code>BarangOut</code></div>
+          <div class="arch-sub"><strong>Swagger UI</strong> auto-generated at <code>/docs</code></div>
+        </div>
+
+        <div class="arch-arrow" aria-hidden="true">
+          <span>Startup load</span>
+          <span class="arrow-glyph">⇄</span>
+          <span>In-Memory</span>
+        </div>
+
+        <div class="arch-box arch-db">
+          <div class="arch-title">
+            <span>🍑 Store · Seed JSON</span>
+            <span class="arch-port">RAM</span>
+          </div>
+          <div class="arch-sub"><code>barang_db: list[dict]</code> in process memory</div>
+          <div class="arch-sub">Loaded from <code>data_seed.json</code> (22 items) at startup</div>
+          <div class="arch-sub" style="border-style: dashed; border-color: #E89D5F;">
+            Future: <code>database.py</code> (SQLAlchemy + PostgreSQL, not wired yet)
+          </div>
+        </div>
+      </div>
+      <div class="pill-note">
+        💡 <strong>Heads-up:</strong> <code>main.py</code> sets CORS <code>allow_origins=["http://localhost:5173"]</code>, while <code>App.vue</code> fetches <code>http://127.0.0.1:8000/barang</code>. Always open the app via <code>http://localhost:5173</code> so the browser Origin header matches!
+      </div>
+    </section>
+
+    <!-- 10. NON-FUNCTIONAL REQUIREMENTS -->
+    <section class="section-card tint-mint" id="nfr">
+      <div class="section-head">
+        <h2>🛡️ Non-Functional Requirements</h2>
+        <span class="section-tag">UX &amp; Tech Constraints</span>
+      </div>
+      <div class="grid-3">
+        <div class="sub-card">
+          <h3>📱 Responsive Layout</h3>
+          <ul class="cute-list">
+            <li>Mobile-first grid stacking below <code>768px</code>.</li>
+            <li><code>768px</code> breakpoint: 2-column KPI tiles &amp; form grid.</li>
+            <li><code>1024px</code> breakpoint: 4-column KPI tiles &amp; 5-column inline form.</li>
+            <li>Table scrolls horizontally with <code>min-width: 620px</code>.</li>
+          </ul>
+        </div>
+        <div class="sub-card">
+          <h3>🇮🇩 Localization &amp; Docs</h3>
+          <ul class="cute-list">
+            <li>All UI copy, labels, and API messages are written in <strong>Indonesian</strong>.</li>
+            <li>Alphabetical sorting uses Indonesian collation: <code>localeCompare("id")</code>.</li>
+            <li>Interactive OpenAPI / Swagger docs live at <code>http://127.0.0.1:8000/docs</code>.</li>
+          </ul>
+        </div>
+        <div class="sub-card">
+          <h3>🧰 Runtime &amp; Tooling</h3>
+          <ul class="cute-list">
+            <li>Backend: <strong>Python 3.13</strong>, FastAPI <code>0.165.1</code>, Pydantic <code>2.14.4</code>, Uvicorn <code>0.55.0</code>.</li>
+            <li>Frontend: <strong>Node</strong> <code>^22.18.0 || &gt;=24.12.0</code>, Vue <code>^3.5.42</code>, Vite <code>^8.2.2</code>.</li>
+            <li>E2E runner installed: Playwright <code>^1.63.0</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. KNOWN GAPS & FUTURE WISHLIST -->
+    <section class="section-card tint-pink" id="gaps">
+      <div class="section-head">
+        <h2>💌 Known Gaps &amp; Cute Wishlist</h2>
+        <span class="section-tag">Honest Audit + Roadmap</span>
+      </div>
+      <p class="lead">Things we spotted directly in the repo that deserve a little TLC after the UTS MVP ✨</p>
+      <div class="grid-3">
+        <div class="wish-card w-high">
+          <div class="wish-head">
+            <span class="wish-title">🗄️ In-Memory Reset</span>
+            <span class="chip chip-habis">High</span>
+          </div>
+          <p class="wish-desc">All edits vanish on server restart. <code>database.py</code> already scaffolds SQLAlchemy + PostgreSQL (<code>toko_db</code>), but it isn’t wired into <code>main.py</code> yet — and <code>sqlalchemy</code> / <code>psycopg</code> aren’t listed in <code>requirements.txt</code>.</p>
+        </div>
+
+        <div class="wish-card w-high">
+          <div class="wish-head">
+            <span class="wish-title">🧪 Stale Playwright Test</span>
+            <span class="chip chip-habis">High</span>
+          </div>
+          <p class="wish-desc"><code>e2e/vue.spec.js</code> still checks <code>expect(h1).toHaveText('You did it!')</code> from the Vue starter template, so running <code>npm run test:e2e</code> will fail today.</p>
+        </div>
+
+        <div class="wish-card w-med">
+          <div class="wish-head">
+            <span class="wish-title">🔇 Silent PATCH Errors</span>
+            <span class="chip chip-menipis">Medium</span>
+          </div>
+          <p class="wish-desc">If <code>ubahStok</code> (<code>PATCH /barang/{id}</code>) fails, errors only hit <code>console.error</code> — the user receives no visible toast or alert banner.</p>
+        </div>
+
+        <div class="wish-card w-med">
+          <div class="wish-head">
+            <span class="wish-title">🗑️ Instant Delete</span>
+            <span class="chip chip-menipis">Medium</span>
+          </div>
+          <p class="wish-desc">Clicking <strong>Hapus</strong> deletes immediately with no confirmation modal or undo snackbar — easy to misclick during a busy shift.</p>
+        </div>
+
+        <div class="wish-card w-med">
+          <div class="wish-head">
+            <span class="wish-title">🔗 Hardcoded API URL</span>
+            <span class="chip chip-menipis">Medium</span>
+          </div>
+          <p class="wish-desc"><code>App.vue</code> hardcodes <code>http://127.0.0.1:8000/barang</code>. Moving this to a Vite env var (<code>VITE_API_URL</code>) makes staging and deploy painless. Also update <code>index.html</code> title (still <code>Vite App</code>) and <code>lang="id"</code>.</p>
+        </div>
+
+        <div class="wish-card w-next">
+          <div class="wish-head">
+            <span class="wish-title">✨ Future Goodies</span>
+            <span class="chip chip-sky">Wishlist</span>
+          </div>
+          <p class="wish-desc">Auth &amp; role-based access (Apoteker vs Admin vs Kepala), expiry date &amp; batch number tracking, low-stock notifications, and one-click CSV export.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. SUCCESS METRICS -->
+    <section class="section-card tint-peach" id="metrics">
+      <div class="section-head">
+        <h2>📈 Success Metrics</h2>
+        <span class="section-tag">How We Measure Happy Shelves</span>
+      </div>
+      <div class="grid-3">
+        <div class="sub-card" style="text-align: center;">
+          <div class="kpi-num" style="color: #6B4FA8;">&lt; 5 s</div>
+          <h3 style="justify-content: center; margin-top: 4px;">Time to Spot Low Stock</h3>
+          <p>Staff can identify all <span class="chip chip-menipis">Menipis</span> and <span class="chip chip-habis">Habis</span> items immediately via the warning KPI tile and colored badges.</p>
+        </div>
+        <div class="sub-card" style="text-align: center;">
+          <div class="kpi-num" style="color: #21593F;">&lt; 500 ms</div>
+          <h3 style="justify-content: center; margin-top: 4px;">Local CRUD Round-Trip</h3>
+          <p><code>GET</code>, <code>POST</code>, <code>PATCH</code>, and <code>DELETE</code> complete plus UI refresh in under 500 ms on localhost.</p>
+        </div>
+        <div class="sub-card" style="text-align: center;">
+          <div class="kpi-num" style="color: #7D2641;">0</div>
+          <h3 style="justify-content: center; margin-top: 4px;">Unhandled UI Errors</h3>
+          <p>Every failed network or validation call surfaces a friendly message or retry button with zero uncaught exceptions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. MILESTONES -->
+    <section class="section-card tint-sky" id="milestones">
+      <div class="section-head">
+        <h2>🗓️ Milestones &amp; Roadmap</h2>
+        <span class="section-tag">4 Cozy Phases</span>
+      </div>
+      <div class="timeline">
+        <article class="ms-card">
+          <div class="ms-step">Phase 1 · <span class="chip chip-aman">Done ✅</span></div>
+          <h3 class="ms-title">UTS MVP v1.0.0</h3>
+          <p>Vue 3 dashboard, FastAPI CRUD + <code>?q=</code> search, Pydantic v2 validation, 22 seed items, KPI tiles, stock stepper, and CSS category chart.</p>
+        </article>
+        <article class="ms-card ms-2">
+          <div class="ms-step">Phase 2 · <span class="chip chip-menipis">Next 🌿</span></div>
+          <h3 class="ms-title">Persistence &amp; Polish</h3>
+          <p>Wire <code>database.py</code> (SQLAlchemy + PostgreSQL), move API URL to env var, add delete confirm &amp; PATCH error toast, fix Playwright e2e &amp; page title.</p>
+        </article>
+        <article class="ms-card ms-3">
+          <div class="ms-step">Phase 3 · <span class="chip chip-must">Planned 💜</span></div>
+          <h3 class="ms-title">Auth &amp; Roles</h3>
+          <p>Login flow with role permissions separating <em>Apoteker</em> (dispense), <em>Admin Gudang</em> (manage master data), and <em>Kepala Klinik</em> (read-only analytics).</p>
+        </article>
+        <article class="ms-card ms-4">
+          <div class="ms-step">Phase 4 · <span class="chip chip-habis">Future 🌸</span></div>
+          <h3 class="ms-title">Analytics &amp; Alerts</h3>
+          <p>Expiry date &amp; batch tracking, automated low-stock notifications, stock movement audit logs, and CSV export reports.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Crafted with pastel care for <strong>Dashboard Inventaris Klinik &amp; Apotek</strong> · Repo:
+      <a href="https://github.com/lutviabdullah/dashboard-inventaris-UTS" target="_blank" rel="noopener noreferrer">lutviabdullah/dashboard-inventaris-UTS</a>
+      · Say hi to Pilly! 💊✨
+    </footer>
+  </div>
+</body>
+</html>
