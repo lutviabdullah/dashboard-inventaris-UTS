@@ -1,8 +1,7 @@
 <div align="center">
 
 <!-- Pastel Pink Header Banner -->
-<img src="https://capsule-render.vercel.app/api?type=soft&color=gradient&customColorList=24,25,26&height=180&section=header&text=Clinic%20%26%20Pharmacy%20Inventory%20Dashboard&fontSize=36&fontColor=6B2D46&animation=fadeIn&fontAlignY=42&desc=FastAPI%20%C3%97%20Vue%203%20Composition%20API%20%C2%B7%20Midterm%20Project%20(UTS)&descAlignY=66&descSize=16&descColor=8C4360" alt="Clinic & Pharmacy Inventory Dashboard Banner" width="100%"/>
-
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:FCE7F3,50:FBCFE8,100:F9A8D4&height=180&section=header&text=Clinic%20Inventory%20Dashboard&fontSize=36&fontColor=6B2D46&animation=fadeIn&fontAlignY=38&desc=FastAPI%20%7C%20Vue%203%20%7C%20Midterm%20Project&descAlignY=62&descSize=16&descColor=8C4360" alt="Clinic Inventory Dashboard Banner" width="100%"/>
 <!-- Pastel Badges -->
 <p>
   <img src="https://img.shields.io/badge/Backend-FastAPI-F9A8D4?style=for-the-badge&logo=fastapi&logoColor=6B2D46" alt="FastAPI"/>
@@ -40,6 +39,7 @@ Inspired by soft editorial dashboards, this repository follows a **pastel pink p
 | **Rose Berry** | `#EC4899` | Interactive focus & badges |
 | **Deep Plum** | `#6B2D46` | High-contrast readable text |
 
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:F9A8D4,50:FBCFE8,100:FCE7F3&height=100&section=footer" width="100%" alt="footer wave"/>
 ---
 
 ## 🗂️ Project Structure
@@ -68,3 +68,5 @@ dashboard-inventaris-UTS/
 ├── prd_inventaris_klinik.html       # Product Requirements Document (EN)
 ├── prd_inventaris_klinik_id.html    # Product Requirements Document (ID)
 └── README.md
+
+
